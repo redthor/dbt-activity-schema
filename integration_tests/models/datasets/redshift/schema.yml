@@ -12,3 +12,12 @@ models:
     data_tests:
       - dbt_utils.equality:
           compare_model: ref("output__redshift_edge_cases")
+
+  - name: dataset__redshift_edge_cases_v2
+    description: >
+      Validates that build_activity_redshift_v2 (OBJECT()-based) correctly
+      handles text fields containing quotes and backslashes, and boolean fields.
+      Expected output is identical to dataset__redshift_edge_cases.
+    data_tests:
+      - dbt_utils.equality:
+          compare_model: ref("output__redshift_edge_cases")
